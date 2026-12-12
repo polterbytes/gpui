@@ -1490,10 +1490,11 @@ impl LinuxClient for X11Client {
             refresh_state: None,
             expose_event_received: false,
             last_visibility: Visibility::UNOBSCURED,
-            is_mapped: false,
+            is_mapped: true,
         };
 
         state.windows.insert(x_window, window_ref);
+        state.update_refresh_loop(x_window);
         Ok(Box::new(window))
     }
 
