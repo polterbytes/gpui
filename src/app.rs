@@ -961,6 +961,10 @@ impl App {
                     // on windows we quite frequently lose the race and return a window that has never rendered, which leads to a crash
                     // where DispatchTree::root_node_id asserts on empty nodes
                     let clear = window.draw(cx);
+                    #[cfg(target_os = "linux")]
+                    if window.platform_window.is_x11() {
+                        window.present();
+                    }
                     clear.clear();
 
                     cx.window_handles.insert(id, window.handle);

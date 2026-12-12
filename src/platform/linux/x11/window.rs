@@ -1147,6 +1147,10 @@ impl X11WindowStatePtr {
 }
 
 impl PlatformWindow for X11Window {
+    fn is_x11(&self) -> bool {
+        true
+    }
+
     fn bounds(&self) -> Bounds<Pixels> {
         self.0.state.borrow().bounds
     }
@@ -1374,6 +1378,9 @@ impl PlatformWindow for X11Window {
             || "X11 MapWindow failed.",
             self.0.xcb.map_window(self.0.x_window),
         )?;
+        // Make the initial map request visible to the X server immediately. The
+        // first frame is driven by the MapNotify/Expose events that follow it.
+        xcb_flush(&self.0.xcb);
         Ok(())
     }
 
